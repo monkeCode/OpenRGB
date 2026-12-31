@@ -312,6 +312,7 @@ private:
     hid_device*             dev;
     hid_device*             dev_argb;
     unsigned short          dev_pid;
+    bool                    leviathan_direct = false;
 
     /*---------------------------------------------------------*\
     | Device-specific protocol settings                         |

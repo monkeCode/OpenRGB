@@ -249,7 +249,12 @@ void RazerController::SetLEDs(RGBColor* colors)
     /*---------------------------------------------------------*\
     | Set custom mode to apply frame                            |
     \*---------------------------------------------------------*/
-    razer_set_mode_custom();
+    // Leviathan V2 X experiment: keep streaming frames without reselecting Direct.
+    if(dev_pid != RAZER_LEVIATHAN_V2X_PID || !leviathan_direct)
+    {
+        razer_set_mode_custom();
+        leviathan_direct = (dev_pid == RAZER_LEVIATHAN_V2X_PID);
+    }
 
     /*---------------------------------------------------------*\
     | Delete the output array                                   |
@@ -259,36 +264,43 @@ void RazerController::SetLEDs(RGBColor* colors)
 
 void RazerController::SetModeBreathingOneColor(unsigned char red, unsigned char grn, unsigned char blu)
 {
+    leviathan_direct = false;
     razer_set_mode_breathing_one_color(red, grn, blu);
 }
 
 void RazerController::SetModeBreathingRandom()
 {
+    leviathan_direct = false;
     razer_set_mode_breathing_random();
 }
 
 void RazerController::SetModeBreathingTwoColors(unsigned char r1, unsigned char g1, unsigned char b1, unsigned char r2, unsigned char g2, unsigned char b2)
 {
+    leviathan_direct = false;
     razer_set_mode_breathing_two_colors(r1, g1, b1, r2, g2, b2);
 }
 
 void RazerController::SetModeOff()
 {
+    leviathan_direct = false;
     razer_set_mode_none();
 }
 
 void RazerController::SetModeSpectrumCycle()
 {
+    leviathan_direct = false;
     razer_set_mode_spectrum_cycle();
 }
 
 void RazerController::SetModeStatic(unsigned char red, unsigned char grn, unsigned char blu)
 {
+    leviathan_direct = false;
     razer_set_mode_static(red, grn, blu);
 }
 
 void RazerController::SetModeWave(unsigned char direction)
 {
+    leviathan_direct = false;
     razer_set_mode_wave(direction);
 }
 
